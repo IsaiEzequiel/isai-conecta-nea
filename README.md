@@ -1,5 +1,7 @@
 # Nea
 
+> Fork mantenido por IsAI Solutions de kevinrivm/nea-agent v2.0.2 (MIT, Copyright (c) 2026 Kevin Belier). Cambios: pypdf 6.21.4, docs desactivadas, imagen propia.
+
 **El agente de IA de agendamiento para WhatsApp, Instagram, Messenger y
 TikTok, open source y self-hosted.**
 

@@ -6,7 +6,7 @@ name: imagen
 #   Dockerfile o unas dependencias rotas antes de que lleguen a quien
 #   despliega.
 # - Al crear un tag `vX.Y.Z` se PUBLICA en GitHub Container Registry:
-#   ghcr.io/kevinrivm/nea-agent:X.Y.Z (y X.Y, y `latest` si no es
+#   ghcr.io/<owner>/isai-conecta-nea:X.Y.Z (y X.Y, y `latest` si no es
 #   prerelease). Es lo que instala el starter: Coolify descarga la imagen en
 #   vez de construirla en el VPS.
 #
@@ -25,12 +25,14 @@ concurrency:
 
 permissions:
   contents: read
-  # Solo se usa al publicar (tags). En un PR desde un fork GitHub lo baja a
-  # lectura por su cuenta.
-  packages: write
 
 jobs:
   imagen:
+    # packages: write solo en este job, y solo se usa al publicar (tags). En un
+    # PR desde un fork GitHub lo baja a lectura por su cuenta.
+    permissions:
+      contents: read
+      packages: write
     name: docker build${{ startsWith(github.ref, 'refs/tags/v') && ' · publicar' || '' }}
     runs-on: ubuntu-latest
     steps:
@@ -50,7 +52,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository }}
+          images: ghcr.io/${{ github.repository_owner }}/isai-conecta-nea
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}

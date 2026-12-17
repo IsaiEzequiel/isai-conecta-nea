@@ -11,7 +11,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
 COPY migrations ./migrations
-COPY scripts/live-security-test.py ./scripts/live-security-test.py
 
 RUN groupadd --gid 10001 nea && useradd --uid 10001 --gid nea --no-create-home --shell /usr/sbin/nologin nea
 USER 10001:10001

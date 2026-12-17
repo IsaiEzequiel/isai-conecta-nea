@@ -282,7 +282,14 @@ def create_app(ctx: AppContext | None = None) -> FastAPI:
                     await c.registro.aclose()
                 await c.store.aclose()
 
-    app = FastAPI(title="Nea — agente de agendamiento para WhatsApp", lifespan=lifespan)
+    # Superficie interna: no se publica documentación ni esquema de la API.
+    app = FastAPI(
+        title="Nea — agente de agendamiento para WhatsApp",
+        lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+    )
     app.state.ctx = ctx
     # La única entrada, en los dos modos (spec 031). Y el webhook de Meta, que
     # ya no se recibe, contesta 503 para que Meta reintente mientras quien
